@@ -12,7 +12,7 @@ export function MissingDoc() {
       <SignBand title={t('appName')} onBack={() => navigate(paths.library())} />
       <main class="grid flex-1 place-items-center p-6 text-center">
         <div>
-          <FileQuestion class="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
+          <FileQuestion className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
           <p class="mt-3 text-lg">{t('notFound')}</p>
           <Button size="touch" className="mt-5" onClick={() => navigate(paths.library(), { replace: true })}>
             {t('backToLibrary')}
