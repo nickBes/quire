@@ -3,6 +3,8 @@
 A small, ad-free document scanner that runs entirely in your browser. Take a photo of a page, crop it,
 clean it up, and export a PDF you can share or save. No account, no logos and no tracking.
 
+<p align="center"><img src="docs/demo.gif" width="300" alt="Scanning a lecture handout: corners are detected, adjusted, a filter is picked and the PDF is downloaded"></p>
+
 ## Privacy
 
 Everything stays on your device. Photos and documents are processed and stored locally in your
@@ -26,6 +28,11 @@ npm install
 npm run dev       # local dev server
 npm run build     # type-check + production build into dist/
 npm run preview   # serve the build
+npm test          # unit tests (vitest)
+npm run test:e2e  # OPFS storage check in Chromium
+npm run test:browser  # imaging checks in Chromium
+npm run dev:mock  # UI with in-memory stand-in libraries
+node scripts/demo/record.mjs  # re-record the demo clip (after npm run build; needs ffmpeg)
 ```
 
 To try the build exactly as GitHub Pages serves it: `BASE_PATH=/quire/ npm run build && npx vite preview --base /quire/`.

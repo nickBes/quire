@@ -1039,3 +1039,14 @@ progress::-moz-progress-bar {
     transition: none !important;
   }
 }
+
+/* Demo clip on the empty Library screen. */
+.demo-video {
+  height: min(300px, 38vh);
+  aspect-ratio: 390 / 844;
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  object-fit: cover;
+  margin-bottom: 8px;
+}

@@ -37,7 +37,7 @@ export default defineConfig({
       },
       workbox: {
         // manifest.webmanifest is added by the plugin. scanic inlines its Wasm as base64 JS chunks; include .wasm too in case a dep ships a real file.
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,wasm,json,woff2}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,jpg,mp4,ico,wasm,json,woff2}'],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

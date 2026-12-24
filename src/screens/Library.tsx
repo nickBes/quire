@@ -99,9 +99,7 @@ export function LibraryScreen() {
           </div>
         ) : items.length === 0 ? (
           <div class="empty">
-            <div class="empty-art" aria-hidden="true">
-              <IconDoc size={48} />
-            </div>
+            <DemoVideo />
             <h2>No scans yet</h2>
             <p>Photograph a document with the Scan button, or import photos you already have.</p>
             <button class="btn btn-secondary" onClick={capture.openGallery}>
@@ -167,5 +165,39 @@ function DocRow({ item, onMenu }: { item: Item; onMenu: () => void }) {
         <IconMore />
       </button>
     </li>
+  )
+}
+
+/** Looping demo clip for the empty state. Loaded as a blob so it plays from the precache offline
+ *  (a plain <video src> makes range requests, which the service worker precache can't answer). */
+function DemoVideo() {
+  const [src, setSrc] = useState<string | null>(null)
+  useEffect(() => {
+    let url: string | null = null
+    let alive = true
+    fetch(`${import.meta.env.BASE_URL}demo/demo.mp4`)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      .then((b) => {
+        if (!alive) return
+        url = URL.createObjectURL(b)
+        setSrc(url)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [])
+  return (
+    <video
+      class="demo-video"
+      src={src ?? undefined}
+      poster={`${import.meta.env.BASE_URL}demo/demo-poster.jpg`}
+      autoplay
+      muted
+      loop
+      playsInline
+      aria-label="Demo: scanning a page, adjusting corners, choosing a filter and downloading the PDF"
+    />
   )
 }
