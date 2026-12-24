@@ -68,7 +68,7 @@ export function ScanScreen({ docId }: { docId: string }) {
         ) : (
           <>
             <BigChoice
-              icon={<Camera class="size-8" aria-hidden="true" />}
+              icon={<Camera className="size-8" aria-hidden="true" />}
               title={t('takePhoto')}
               hint={t('takePhotoHint')}
               primary
@@ -76,14 +76,14 @@ export function ScanScreen({ docId }: { docId: string }) {
               disabled={capture.busy}
             />
             <BigChoice
-              icon={<Images class="size-8" aria-hidden="true" />}
+              icon={<Images className="size-8" aria-hidden="true" />}
               title={t('importPhotos')}
               hint={t('importPhotosHint')}
               onClick={capture.openGallery}
               disabled={capture.busy}
             />
             <p class="mt-auto flex gap-2 rounded-xl bg-muted px-4 py-3 text-[15px] text-muted-foreground">
-              <Lightbulb class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+              <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
               {t('tips')}
             </p>
           </>

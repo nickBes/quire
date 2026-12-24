@@ -110,9 +110,10 @@ export function formatNumber(n: number, lang: Lang = current): string {
 /** "0.4 MB" / "820 KB", localized. */
 export function formatSize(bytes: number, lang: Lang = current): string {
   const mb = bytes / (1024 * 1024)
-  return mb >= 1
+  // First-strong isolate keeps "173 KB" in order inside Hebrew text.
+  return '\u2068' + (mb >= 1
     ? translate('common', 'sizeMb', { n: Math.round(mb * 10) / 10 }, lang)
-    : translate('common', 'sizeKb', { n: Math.max(1, Math.round(bytes / 1024)) }, lang)
+    : translate('common', 'sizeKb', { n: Math.max(1, Math.round(bytes / 1024)) }, lang)) + '\u2069'
 }
 
 export function formatDate(ts: number, lang: Lang = current): string {

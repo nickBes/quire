@@ -44,7 +44,7 @@ export function SignBand(props: {
             onClick={props.onBack}
             aria-label={t('backToLibrary')}
           >
-            <ChevronLeft class="rtl:rotate-180" aria-hidden="true" />
+            <ChevronLeft className="rtl:rotate-180" aria-hidden="true" />
             <span class="text-[15px] font-medium">{t('library')}</span>
           </Button>
         ) : (
@@ -62,7 +62,7 @@ export function SignBand(props: {
 let lastIndex = -1
 
 /** The line map. `reachable(step)` says which stops can be tapped (e.g. nothing past Scan without pages). */
-export function StepLine(props: { current: Step; docId: string; reachable: (s: Step) => boolean }) {
+export function StepLine(props: { current: Step; docId: string; reachable: (s: Step) => boolean; complete?: boolean }) {
   const t = useT('common')
   const name = useStepName()
   const idx = STEPS.indexOf(props.current)
@@ -85,7 +85,7 @@ export function StepLine(props: { current: Step; docId: string; reachable: (s: S
           style={{ insetInlineStart: '12.5%', width: `${travelled}%` }}
         />
         {STEPS.map((s, i) => {
-          const state = i < idx ? 'done' : i === idx ? 'current' : 'todo'
+          const state = i < idx || (props.complete && i === idx) ? 'done' : i === idx ? 'current' : 'todo'
           const can = state !== 'current' && props.reachable(s)
           const label =
             state === 'current' ? t('stepCurrent', { step: name(s) }) : state === 'done' ? t('stepDone', { step: name(s) }) : can ? t('goToStep', { step: name(s) }) : t('stepLocked', { step: name(s) })
@@ -93,7 +93,7 @@ export function StepLine(props: { current: Step; docId: string; reachable: (s: S
             <li key={s} class="relative flex justify-center">
               <button
                 type="button"
-                aria-current={state === 'current' ? 'step' : undefined}
+                aria-current={i === idx ? 'step' : undefined}
                 aria-label={label}
                 aria-disabled={!can && state !== 'current' ? true : undefined}
                 onClick={() => can && navigate(paths.step(s, props.docId))}
@@ -160,7 +160,7 @@ export function NextButton(props: {
     <Button size="cta" className={cn('min-w-0 flex-1', props.class)} onClick={props.onClick} disabled={props.disabled || props.busy}>
       {props.busy && <span class="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />}
       <span class="truncate">{props.label ?? (props.to ? t('next', { step: name(props.to) }) : '')}</span>
-      {!props.busy && <ArrowRight class="rtl:rotate-180" aria-hidden="true" />}
+      {!props.busy && <ArrowRight className="rtl:rotate-180" aria-hidden="true" />}
     </Button>
   )
 }
@@ -179,6 +179,8 @@ export function StepShell(props: {
   children: ComponentChildren
   /** Work area classes (e.g. a dark backdrop for the photo on Adjust). */
   mainClass?: string
+  /** The flow is finished (e.g. after the export downloaded): the current stop is drawn as done. */
+  complete?: boolean
 }) {
   const t = useT('common')
   const name = useStepName()
@@ -189,7 +191,7 @@ export function StepShell(props: {
   return (
     <div class="flex min-h-dvh flex-col">
       <SignBand title={props.docName} onBack={() => navigate(paths.library())} trailing={props.trailing}>
-        <StepLine current={props.step} docId={props.docId} reachable={props.reachable} />
+        <StepLine current={props.step} docId={props.docId} reachable={props.reachable} complete={props.complete} />
         <div class="mx-auto max-w-3xl px-4 pt-2 pb-4">
           <p class="sr-only">{t('stepOf', { n, total: STEPS.length })}</p>
           <h2 class="text-[22px] leading-tight font-semibold text-balance">{t('youAreHere', { step: name(props.step) })}</h2>

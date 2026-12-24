@@ -1,4 +1,5 @@
-// Export helpers shared by Export, Document, Library and the page sheet.
+// OWNER: export screen agent. Export helpers shared by Export, Filter, Library and the page sheet.
+import { translate } from '@/i18n'
 import { buildPdf } from '../lib/pdf'
 import { canShareFiles, download, shareOrDownload } from '../lib/share'
 import { getPages } from '../lib/store'
@@ -31,6 +32,26 @@ export function saveExportSettings(s: ExportSettings) {
   }
 }
 
+export type ExportKind = 'pdf' | 'images'
+const KIND_KEY = 'quire.export.kind'
+
+/** Last chosen tab on the Export step (PDF or JPEG images). */
+export function getExportKind(): ExportKind {
+  try {
+    return localStorage.getItem(KIND_KEY) === 'images' ? 'images' : 'pdf'
+  } catch {
+    return 'pdf'
+  }
+}
+
+export function saveExportKind(k: ExportKind) {
+  try {
+    localStorage.setItem(KIND_KEY, k)
+  } catch {
+    /* private mode etc. */
+  }
+}
+
 export const pdfFileName = (doc: ScanDoc) => `${fileBase(doc.name)}.pdf`
 export const imageFileName = (doc: ScanDoc, index: number) => `${fileBase(doc.name)} - p${index + 1}.jpg`
 
@@ -41,7 +62,7 @@ export function makePdf(doc: ScanDoc, pages: Page[], s: ExportSettings): Promise
 /** One-tap PDF download with the last-used (or default) settings. */
 export async function quickDownloadPdf(doc: ScanDoc): Promise<void> {
   const pages = await getPages(doc.pageIds)
-  if (!pages.length) throw new Error('This document has no pages')
+  if (!pages.length) throw new Error(translate('export', 'noPages'))
   download(await makePdf(doc, pages, getExportSettings()), pdfFileName(doc))
 }
 
