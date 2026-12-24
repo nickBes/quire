@@ -1,11 +1,43 @@
-// OWNER: adjust screen agent. Add every user-visible string of the adjust screen here, in English and Hebrew.
+// OWNER: adjust screen agent. Every user-visible string of the Adjust step (and the corner editor), English and Hebrew.
 import { dict } from './types'
 
 export const adjust = dict({
   en: {
-    instruction: '',
+    instruction: 'Drag the corners onto the page edges.',
+    nextPage: 'Next page',
+    prevPageLabel: 'Previous page',
+    nextPageLabel: 'Next page',
+    resetDetected: 'Reset to detected',
+    useFullPhoto: 'Use full photo',
+    stillDetecting: 'Still looking for the page edges…',
+    noEdgesFound: 'No page edges found in this photo. Drag the corners yourself.',
+    invalid: 'The corners cross. Drag them into a four-sided shape.',
+    saveFailed: "Couldn't save the corners: {reason}",
+    editorLabel: 'Page corners',
+    editorHint: 'Drag a corner, or focus it and use the arrow keys. Hold Shift to move faster.',
+    photoAlt: 'Photo of page {n}',
+    cornerTopLeft: 'Top-left corner',
+    cornerTopRight: 'Top-right corner',
+    cornerBottomRight: 'Bottom-right corner',
+    cornerBottomLeft: 'Bottom-left corner',
   },
   he: {
-    instruction: '',
+    instruction: 'גררו את הפינות אל קצוות הדף.',
+    nextPage: 'לעמוד הבא',
+    prevPageLabel: 'העמוד הקודם',
+    nextPageLabel: 'העמוד הבא',
+    resetDetected: 'חזרה לזיהוי',
+    useFullPhoto: 'כל התמונה',
+    stillDetecting: 'עדיין מחפשים את קצוות הדף…',
+    noEdgesFound: 'לא נמצאו קצוות דף בתמונה. גררו את הפינות בעצמכם.',
+    invalid: 'הפינות מצטלבות. גררו אותן לצורה של ארבע צלעות.',
+    saveFailed: 'לא הצלחנו לשמור את הפינות: {reason}',
+    editorLabel: 'פינות הדף',
+    editorHint: 'גררו פינה, או בחרו אותה והזיזו בעזרת מקשי החצים. החזיקו Shift לתזוזה מהירה.',
+    photoAlt: 'תמונה של עמוד {n}',
+    cornerTopLeft: 'הפינה השמאלית העליונה',
+    cornerTopRight: 'הפינה הימנית העליונה',
+    cornerBottomRight: 'הפינה הימנית התחתונה',
+    cornerBottomLeft: 'הפינה השמאלית התחתונה',
   },
 })
