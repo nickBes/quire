@@ -127,7 +127,7 @@ try {
      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(root, 'public/demo/demo.mp4'))
   ff('-ss', '3', '-i', src, '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '5', join(root, 'public/demo/demo-poster.jpg'))
   // README clip: GIF (GitHub renders it inline from the repo).
-  ff('-ss', '1', '-i', src, '-vf', 'fps=10,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
+  ff('-ss', '1', '-i', src, '-vf', 'fps=8,scale=280:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=5',
      join(root, 'docs/demo.gif'))
   renameSync(src, join(work, 'raw.webm'))
   console.log('raw:', join(work, 'raw.webm'))
