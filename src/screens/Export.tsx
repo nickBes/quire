@@ -129,7 +129,6 @@ export function ExportScreen({ docId }: { docId: string }) {
     if (!named) return
     const d: Done = { kind, how, file: pdfFile, name: named.name, count: pages.length }
     setDone(d)
-    toast(doneText(d), 'success')
   }
   const doneText = (d: Done) =>
     d.kind === 'pdf'
