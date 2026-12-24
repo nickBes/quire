@@ -22,7 +22,7 @@ export function App() {
       screen = <ScanScreen key={route.id} docId={route.id} />
       break
     case 'adjust':
-      screen = <AdjustScreen key={route.id + (route.pageId ?? '')} docId={route.id} pageId={route.pageId ?? ''} />
+      screen = <AdjustScreen key={route.id} docId={route.id} pageId={route.pageId} />
       break
     case 'filter':
       screen = <FilterScreen key={route.id} docId={route.id} />
