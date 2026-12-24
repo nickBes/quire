@@ -18,7 +18,7 @@ const isFull = (q: Quad, w: number, h: number) => fullQuad(w, h).every((p, i) =>
 const sameQuad = (a: Quad | null, b: Quad | null) =>
   a === b || (!!a && !!b && a.every((p, i) => p.x === b[i].x && p.y === b[i].y))
 
-export function CropScreen({ docId, pageId }: { docId: string; pageId: string }) {
+export function AdjustScreen({ docId, pageId }: { docId: string; pageId: string }) {
   const [page, setPage] = useState<Page | null>(null)
   const [quad, setQuad] = useState<Quad | null>(null)
   const [detected, setDetected] = useState<Quad | null | 'pending'>('pending')

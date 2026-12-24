@@ -13,7 +13,7 @@ import { download } from '../lib/share'
 import { deletePage, getDoc, getPages, saveDoc, savePage } from '../lib/store'
 import type { FilterMode, Page, Rotation, ScanDoc } from '../types'
 
-export function DocumentScreen({ docId }: { docId: string }) {
+export function FilterScreen({ docId }: { docId: string }) {
   const [doc, setDoc] = useState<ScanDoc | null>(null)
   const [pages, setPages] = useState<Page[] | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)

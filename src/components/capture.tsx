@@ -1,5 +1,7 @@
 // Camera / gallery capture: hidden file inputs + the normalize → detect → render → save pipeline.
 import { useRef, useState } from 'preact/hooks'
+import { Progress } from '@/components/ui/progress'
+import { useT, translate } from '@/i18n'
 import { detectCorners, normalizeImage, renderPage } from '../lib/imaging'
 import { createDoc, getDoc, newId, saveDoc, savePage } from '../lib/store'
 import type { Page, ScanDoc } from '../types'
@@ -68,10 +70,12 @@ export function useCapture(opts: { docId?: string; onDone: (r: CaptureResult) =>
       const { doc, pageIds, failed } = await addFilesToDoc(opts.docId, files, (done, total) =>
         setProgress({ done, total }),
       )
-      if (failed) toast(failed === files.length ? 'Could not read that image' : `${failed} image(s) could not be read`, 'error')
+      if (failed)
+        toast(failed === files.length ? translate('scan', 'readFailedAll') : translate('scan', 'readFailedSome', { count: failed }), 'error')
       if (pageIds.length) opts.onDone({ doc, pageIds, source })
     } catch (e) {
-      toast(`Something went wrong: ${errorMessage(e)}`, 'error')
+      console.error(e)
+      toast(`${translate('common', 'errorGeneric')} (${errorMessage(e)})`, 'error')
     } finally {
       setProgress(null)
     }
@@ -101,19 +105,7 @@ export function useCapture(opts: { docId?: string; onDone: (r: CaptureResult) =>
         data-testid="gallery-input"
         onChange={(e) => handle(e.currentTarget, 'gallery')}
       />
-      {progress && (
-        <div class="modal-backdrop" role="alertdialog" aria-modal="true" aria-label="Processing">
-          <div class="modal progress-modal">
-            <div class="spinner" aria-hidden="true" />
-            <p>
-              {progress.total > 1
-                ? `Processing page ${Math.min(progress.done + 1, progress.total)} of ${progress.total}…`
-                : 'Processing…'}
-            </p>
-            <progress max={progress.total} value={progress.done} aria-label="Progress" />
-          </div>
-        </div>
-      )}
+      {progress && <ProcessingOverlay done={progress.done} total={progress.total} />}
     </>
   )
 
@@ -123,4 +115,20 @@ export function useCapture(opts: { docId?: string; onDone: (r: CaptureResult) =>
     openCamera: () => camRef.current?.click(),
     openGallery: () => galRef.current?.click(),
   }
+}
+
+/** Full-screen "Preparing page 2 of 3" overlay while photos are normalized, detected and rendered. */
+function ProcessingOverlay(props: { done: number; total: number }) {
+  const t = useT('scan')
+  const n = Math.min(props.done + 1, props.total)
+  const label = props.total > 1 ? t('processingMany', { n, total: props.total }) : t('processingOne')
+  return (
+    <div role="alertdialog" aria-modal="true" aria-label={label} class="fixed inset-0 z-50 grid place-items-center bg-black/45 p-6 backdrop-blur-[2px]">
+      <div class="w-full max-w-xs rounded-2xl bg-card p-5 text-card-foreground shadow-xl">
+        <p class="text-[17px] font-semibold" aria-live="polite">{label}</p>
+        <p class="mt-1 text-[15px] text-muted-foreground">{t('processingHint')}</p>
+        <Progress className="mt-4" value={props.total ? ((props.done + 0.35) / props.total) * 100 : null} aria-label={label} />
+      </div>
+    </div>
+  )
 }

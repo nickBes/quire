@@ -1,34 +1,15 @@
-import { useEffect, useState } from 'preact/hooks'
+// Toasts via shadcn's Sonner. `toast(text)` / `toast(text, 'error')` keeps the old call sites working.
+import { toast as sonner } from 'sonner'
+import { Toaster } from '@/components/ui/sonner'
+import { useLang } from '@/i18n'
 
-type Toast = { id: number; text: string; kind: 'info' | 'error' }
-let toasts: Toast[] = []
-let seq = 0
-const subs = new Set<(t: Toast[]) => void>()
-const emit = () => subs.forEach((s) => s(toasts))
-
-export function toast(text: string, kind: Toast['kind'] = 'info') {
-  const t = { id: ++seq, text, kind }
-  toasts = [...toasts, t]
-  emit()
-  setTimeout(() => {
-    toasts = toasts.filter((x) => x.id !== t.id)
-    emit()
-  }, kind === 'error' ? 5000 : 2800)
+export function toast(text: string, kind: 'info' | 'error' | 'success' = 'info') {
+  if (kind === 'error') sonner.error(text, { duration: 5000 })
+  else if (kind === 'success') sonner.success(text)
+  else sonner(text)
 }
 
 export function Toasts() {
-  const [list, setList] = useState(toasts)
-  useEffect(() => {
-    subs.add(setList)
-    return () => void subs.delete(setList)
-  }, [])
-  return (
-    <div class="toasts" role="status" aria-live="polite">
-      {list.map((t) => (
-        <div key={t.id} class={`toast ${t.kind === 'error' ? 'toast-error' : ''}`}>
-          {t.text}
-        </div>
-      ))}
-    </div>
-  )
+  const lang = useLang()
+  return <Toaster position="top-center" dir={lang === 'he' ? 'rtl' : 'ltr'} offset={{ top: 'calc(env(safe-area-inset-top) + 12px)' }} />
 }

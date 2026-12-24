@@ -1,5 +1,7 @@
 // OWNER: pwa agent (plugins/PWA config). Base path comes from BASE_PATH so GitHub Pages (/quire/) and local dev (/) both work.
+import path from 'node:path'
 import preact from '@preact/preset-vite'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -7,8 +9,10 @@ const base = process.env.BASE_PATH ?? '/'
 
 export default defineConfig({
   base,
+  resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
   plugins: [
     preact(),
+    tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
       // src/pwa.ts registers the service worker via virtual:pwa-register.

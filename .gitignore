@@ -25,3 +25,9 @@ dist-ssr
 
 # Agent worktrees
 .claude/worktrees/
+
+# Impeccable runtime/scratch (commit config, surfaces, design.json; not mocks or reviews)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json
