@@ -14,7 +14,7 @@ document is. It's short, easy to say, and free of scanner-app clichés.
 | Framework | Vite + Preact + TypeScript | Tiny bundle (~5 kB runtime), fast on cheap phones |
 | Edge detection | `scanic` (JS + Wasm) | Detects corners and does the perspective warp, no OpenCV.js (8 MB) |
 | Filters | Canvas 2D / OffscreenCanvas | Works everywhere; WebGPU isn't needed for a few photos |
-| Storage | IndexedDB via `idb-keyval` + `navigator.storage.persist()` | Offline, private, survives reloads |
+| Storage | Image files in **OPFS** (Origin Private File System), metadata in IndexedDB (`idb-keyval`), plus `navigator.storage.persist()`. If OPFS is unavailable, images go in IndexedDB | Scans survive closing and reopening the app; files stay private to the device |
 | PDF | `pdf-lib` | Pure JS, embeds the JPEGs directly |
 | Sharing | Web Share API (files), with a download as the fallback | "Send to WhatsApp/Drive/Email" on phones |
 | App install | `vite-plugin-pwa` (manifest + Workbox service worker) | Install on Android and iOS, works offline |
@@ -26,7 +26,7 @@ document is. It's short, easy to say, and free of scanner-app clichés.
 2. **Capture**: open the camera or pick from the gallery (several at once). Each photo is normalized and its corners auto-detected.
 3. **Crop**: drag the four corner handles over the photo, with a magnifier loupe. There's a "Use full image" option.
 4. **Document**: grid of pages. Tap a page to re-crop it, change its filter (Original / Enhance / Grayscale / B&W) or rotate it. Drag to reorder, delete, add more pages.
-5. **Export**: PDF (A4 / Letter / Fit, quality slider showing the size) or single JPEGs, then share or download. You can rename the document.
+5. **Export**: **Download** and Share side by side (Share hidden when unsupported). Quick PDF download from the document header, single-image download per page. PDF (A4 / Letter / Fit, quality slider showing the size) or single JPEGs, then share or download. You can rename the document.
 
 ## Architecture
 
