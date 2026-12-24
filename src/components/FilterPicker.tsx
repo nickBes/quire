@@ -1,36 +1,62 @@
-// Four filter swatches rendered with previewFilter, as a radio group.
+// OWNER: filter screen agent. The four looks (Original, Enhance, Grayscale, B&W) as a ToggleGroup with
+// small previews rendered by previewFilter. Used for one page (PageSheet) and for "Apply to all pages".
 import { useEffect, useState } from 'preact/hooks'
-import { previewFilter } from '../lib/imaging'
-import type { FilterMode } from '../types'
+import { Check } from 'lucide-react'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useT } from '@/i18n'
+import { cn } from '@/lib/utils'
+import { previewFilter, renderPage } from '../lib/imaging'
+import type { FilterMode, Page } from '../types'
 
-export const FILTERS: { id: FilterMode; label: string }[] = [
-  { id: 'original', label: 'Original' },
-  { id: 'enhance', label: 'Enhance' },
-  { id: 'grayscale', label: 'Grayscale' },
-  { id: 'bw', label: 'B&W' },
-]
+export const FILTERS: readonly FilterMode[] = ['original', 'enhance', 'grayscale', 'bw']
 
-type Props = { source: Blob | null; value: FilterMode; onChange: (f: FilterMode) => void; disabled?: boolean }
+const LABEL_KEY = { original: 'filterOriginal', enhance: 'filterEnhance', grayscale: 'filterGrayscale', bw: 'filterBw' } as const
 
-export function FilterPicker({ source, value, onChange, disabled }: Props) {
+/** Localized filter name. */
+export function useFilterName() {
+  const t = useT('filter')
+  return (f: FilterMode) => t(LABEL_KEY[f])
+}
+
+/**
+ * Cropped and rotated but unfiltered thumbnail of a page: the source for the filter previews
+ * (previewing "Original" from a B&W thumb would be wrong).
+ */
+export function useUnfilteredThumb(page: Page | null | undefined): Blob | null {
+  const [source, setSource] = useState<Blob | null>(null)
+  const cornersKey = page ? JSON.stringify(page.corners) : ''
+  const isOriginal = page?.filter === 'original'
+  useEffect(() => {
+    if (!page) return setSource(null)
+    if (isOriginal) return setSource(page.thumb)
+    let alive = true
+    renderPage(page.original, page.corners, 'original', page.rotation)
+      .then((r) => alive && setSource(r.thumb))
+      .catch(() => alive && setSource(page.thumb))
+    return () => void (alive = false)
+    // Re-render only when the geometry changes, not when the filter does.
+  }, [page?.id, cornersKey, page?.rotation, isOriginal ? page?.thumb : null])
+  return source
+}
+
+/** Object URLs for the four previews, made one after another (cheap phones dislike four decodes at once). */
+function usePreviews(source: Blob | null, maxSize: number) {
   const [urls, setUrls] = useState<Partial<Record<FilterMode, string>>>({})
-
   useEffect(() => {
     setUrls({})
     if (!source) return
     let alive = true
     const made: string[] = []
-    // sequential: cheap phones don't like four decodes at once
     ;(async () => {
       for (const f of FILTERS) {
         try {
-          const b = await previewFilter(source, f.id, 160)
+          const b = await previewFilter(source, f, maxSize)
           if (!alive) return
           const u = URL.createObjectURL(b)
           made.push(u)
-          setUrls((m) => ({ ...m, [f.id]: u }))
+          setUrls((m) => ({ ...m, [f]: u }))
         } catch (e) {
-          console.warn('preview failed', f.id, e)
+          console.warn('preview failed', f, e)
         }
       }
     })()
@@ -38,39 +64,75 @@ export function FilterPicker({ source, value, onChange, disabled }: Props) {
       alive = false
       made.forEach((u) => URL.revokeObjectURL(u))
     }
-  }, [source])
+  }, [source, maxSize])
+  return urls
+}
 
-  const onKey = (e: KeyboardEvent) => {
-    const i = FILTERS.findIndex((f) => f.id === value)
-    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
-    if (!d) return
-    e.preventDefault()
-    const next = FILTERS[(i + d + FILTERS.length) % FILTERS.length]
-    onChange(next.id)
-    requestAnimationFrame(() => (document.querySelector(`[data-filter="${next.id}"]`) as HTMLElement | null)?.focus())
-  }
+type Props = {
+  source: Blob | null
+  /** null = none selected (e.g. pages with mixed looks). */
+  value: FilterMode | null
+  onChange: (f: FilterMode) => void
+  disabled?: boolean
+  /** Accessible name of the group. */
+  label: string
+  /** compact: the "Apply to all" row; large: the page sheet. */
+  size?: 'compact' | 'large'
+  class?: string
+}
 
+export function FilterPicker({ source, value, onChange, disabled, label, size = 'large', class: cls }: Props) {
+  const name = useFilterName()
+  const urls = usePreviews(source, size === 'large' ? 200 : 120)
   return (
-    <div class="filter-picker" role="radiogroup" aria-label="Filter" onKeyDown={onKey}>
+    <ToggleGroup
+      aria-label={label}
+      value={value ? [value] : []}
+      onValueChange={(v: string[]) => {
+        // Pressing the selected look again would unpress it; a page always has a look.
+        const f = v[0] as FilterMode | undefined
+        if (f && f !== value) onChange(f)
+      }}
+      disabled={disabled}
+      spacing={size === 'large' ? 3 : 2}
+      className={cn('grid w-full grid-cols-4', cls)}
+    >
       {FILTERS.map((f) => {
-        const on = f.id === value
+        const on = f === value
         return (
-          <button
-            key={f.id}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            tabIndex={on ? 0 : -1}
-            data-filter={f.id}
-            class={`filter ${on ? 'on' : ''}`}
-            disabled={disabled}
-            onClick={() => !on && onChange(f.id)}
+          <ToggleGroupItem
+            key={f}
+            value={f}
+            data-filter={f}
+            className={cn(
+              'group/filter h-auto min-w-0 flex-col items-stretch gap-1.5 rounded-xl p-1 pb-1.5 text-foreground hover:bg-muted aria-pressed:bg-accent',
+              'aria-pressed:text-accent-foreground',
+            )}
           >
-            <span class="filter-img">{urls[f.id] ? <img src={urls[f.id]} alt="" /> : <span class="shimmer" />}</span>
-            <span class="filter-label">{f.label}</span>
-          </button>
+            <span
+              class={cn(
+                'relative block overflow-hidden rounded-lg border-2 bg-muted transition-[border-color] duration-150',
+                size === 'large' ? 'aspect-[3/4]' : 'aspect-square',
+                on ? 'border-primary' : 'border-transparent',
+              )}
+            >
+              {urls[f] ? (
+                <img src={urls[f]} alt="" draggable={false} class="size-full object-cover" />
+              ) : (
+                <span class="block size-full animate-pulse bg-muted" />
+              )}
+              {on && (
+                <span class="absolute end-1 top-1 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_1px_3px_rgb(0_0_0/0.3)]">
+                  <Check className="size-3.5" aria-hidden="true" />
+                </span>
+              )}
+            </span>
+            <span class={cn('truncate text-center leading-tight', size === 'large' ? 'text-[14px]' : 'text-[13px]', on && 'font-semibold')}>
+              {name(f)}
+            </span>
+          </ToggleGroupItem>
         )
       })}
-    </div>
+    </ToggleGroup>
   )
 }
