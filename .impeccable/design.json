@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T19:03:34+00:00",
+  "title": "Design System: Quire",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Quire Teal",
+        "canonical": "#2f5d62",
+        "oklch": "oklch(44.8% 0.051 204)",
+        "tonalRamp": [
+          "#030d0f",
+          "#142b2d",
+          "#204d51",
+          "#416f74",
+          "#649298",
+          "#8fb6bb",
+          "#c0d6d8",
+          "#e2f2f4"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Quire Teal (dark mode)",
+        "canonical": "#8fc3c0",
+        "oklch": "oklch(78.0% 0.054 191)",
+        "tonalRamp": [
+          "#030e0d",
+          "#132b2a",
+          "#1d4e4c",
+          "#3e706e",
+          "#619491",
+          "#8db8b5",
+          "#bfd7d5",
+          "#e1f3f2"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffd23f",
+        "oklch": "oklch(87.9% 0.162 90)",
+        "tonalRamp": [
+          "#140900",
+          "#372200",
+          "#643c00",
+          "#895e00",
+          "#ae8300",
+          "#ceaa37",
+          "#e3d098",
+          "#fdeec4"
+        ]
+      },
+      "sign": {
+        "role": "neutral",
+        "displayName": "Enamel Teal",
+        "canonical": "#1f3b3f",
+        "oklch": "oklch(33.2% 0.035 207)",
+        "tonalRamp": [
+          "#060d0e",
+          "#1b292b",
+          "#2f4a4e",
+          "#4f6c70",
+          "#718f94",
+          "#9ab3b7",
+          "#c6d4d6",
+          "#e6f1f3"
+        ]
+      },
+      "sign-muted": {
+        "role": "neutral",
+        "displayName": "Enamel Mist",
+        "canonical": "#c3d3d4",
+        "oklch": "oklch(85.5% 0.017 201)",
+        "tonalRamp": [
+          "#080c0c",
+          "#212828",
+          "#3b4849",
+          "#5b696a",
+          "#7e8c8d",
+          "#a4b1b2",
+          "#cbd3d3",
+          "#eaf0f0"
+        ]
+      },
+      "sign-line": {
+        "role": "neutral",
+        "displayName": "Enamel Rule",
+        "canonical": "#5d7c80",
+        "oklch": "oklch(56.4% 0.036 206)",
+        "tonalRamp": [
+          "#050d0e",
+          "#1b292b",
+          "#2e4b4e",
+          "#4e6c70",
+          "#709094",
+          "#99b4b7",
+          "#c5d4d6",
+          "#e5f1f3"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f4ef",
+        "oklch": "oklch(96.7% 0.007 88)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272624",
+          "#464541",
+          "#686662",
+          "#8b8984",
+          "#afaeaa",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d2626",
+        "oklch": "oklch(26.0% 0.013 196)",
+        "tonalRamp": [
+          "#090c0c",
+          "#232828",
+          "#3e4747",
+          "#5e6868",
+          "#818c8c",
+          "#a7b0b0",
+          "#cdd2d2",
+          "#ebefef"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Seaglass",
+        "canonical": "#dbe7e6",
+        "oklch": "oklch(91.9% 0.013 190)",
+        "tonalRamp": [
+          "#090c0c",
+          "#232827",
+          "#3e4747",
+          "#5e6968",
+          "#818c8b",
+          "#a7b0af",
+          "#cdd2d2",
+          "#ebefef"
+        ]
+      },
+      "destructive": {
+        "role": "error",
+        "displayName": "Brick",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0705",
+          "#8a0000",
+          "#b62921",
+          "#e05446",
+          "#fe8677",
+          "#ffbdb2",
+          "#ffe0d7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "sign-headline": {
+        "displayName": "Sign headline",
+        "purpose": "\"You are here: <step>\" in the step header."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "First-run title and the Export done message."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Document name in the band and in Library rows."
+      },
+      "stop-label": {
+        "displayName": "Stop label",
+        "purpose": "Line-map stop names; weight and colour follow the stop state (bold yellow for current)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body default, button labels at touch and cta sizes, inputs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field and section labels, the band instruction line, toasts."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Page count and size, row status; tabular numerals."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, relative dates, thumbnail captions."
+      }
+    },
+    "darkMode": {
+      "trigger": "prefers-color-scheme: dark (Tailwind custom variant); no in-app switch",
+      "tokens": "colors.*-dark in DESIGN.md frontmatter; signal and signal-foreground unchanged"
+    },
+    "shadows": [
+      {
+        "name": "band-drop",
+        "value": "0 2px 12px rgb(0 0 0 / 0.18)",
+        "purpose": "Sign band and step header over paper."
+      },
+      {
+        "name": "current-stop-halo",
+        "value": "0 0 0 6px rgb(255 210 63 / 0.22)",
+        "purpose": "Halo around the current stop (4px on the first-run vertical line)."
+      },
+      {
+        "name": "drag-lift",
+        "value": "0 12px 28px rgb(0 0 0 / 0.25)",
+        "purpose": "Page tile while being reordered."
+      },
+      {
+        "name": "loupe",
+        "value": "0 6px 20px rgb(0 0 0 / 0.45)",
+        "purpose": "Corner-editor loupe."
+      },
+      {
+        "name": "paper",
+        "value": "0 2px 8px rgb(0 0 0 / 0.16)",
+        "purpose": "Paper previews (export preview, page sheet)."
+      },
+      {
+        "name": "done-halo",
+        "value": "0 0 0 8px var(--accent)",
+        "purpose": "Export done check disc."
+      },
+      {
+        "name": "handle-focus",
+        "value": "0 0 0 4px var(--sign), 0 0 0 7px var(--signal)",
+        "purpose": "Keyboard focus on a corner handle."
+      }
+    ],
+    "motion": [
+      {
+        "name": "travelled-line",
+        "value": "width 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The yellow line grows from the previous stop to the current one on each step change (the shell's one motion moment)."
+      },
+      {
+        "name": "stop-disc",
+        "value": "transform, background-color, border-color, box-shadow 200ms",
+        "purpose": "Stop state changes; done stops scale 1.25 on hover."
+      },
+      {
+        "name": "handle",
+        "value": "transform, background-color, box-shadow 150ms",
+        "purpose": "Corner handle press (scale 1.1)."
+      },
+      {
+        "name": "done-enter",
+        "value": "fade-in + zoom-in-95, 200ms ease-out",
+        "purpose": "Export done screen."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration and transition-duration 0.01ms !important",
+        "purpose": "prefers-reduced-motion: reduce collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "min",
+        "value": "360px"
+      },
+      {
+        "name": "content-max",
+        "value": "768px"
+      }
+    ],
+    "rtl": {
+      "direction": "html[dir] set from language (he = rtl)",
+      "rules": [
+        "Logical properties only (ms/me, ps/pe, start/end, text-start/end, insetInlineStart/End).",
+        "rtl:rotate-180 on directional lucide icons (ArrowRight, ArrowLeft, ChevronLeft, ChevronRight).",
+        "Sizes wrapped in U+2068 FSI … U+2069 PDI by formatSize.",
+        "User-entered names use dir=\"auto\".",
+        "CornerEditor forced dir=\"ltr\" (photo coordinates).",
+        "Toaster dir follows the language."
+      ]
+    },
+    "touchTargets": {
+      "touch": "44px",
+      "cta": "52px",
+      "icon-touch": "44px",
+      "stop": "72px min height",
+      "corner-handle": "44px hit area, 28px visible",
+      "menu-item": "44px min height"
+    },
+    "fonts": {
+      "family": "Assistant Variable",
+      "source": "@fontsource-variable/assistant (self-hosted, Latin + Hebrew)",
+      "fallback": "system-ui, sans-serif"
+    },
+    "preact": "shadcn/ui components and lucide icons take className (merged by cn()); native elements and Quire components (SignBand, ActionBar, NextButton, FilterPicker) take class."
+  },
+  "components": [
+    {
+      "name": "Primary CTA (Next)",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The one primary in the action bar: \"Next: <step>\" with a trailing arrow that flips in RTL.",
+      "html": "<button class=\"ds-btn-cta\"><span>Next: Filter</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:16.8px;font:inherit;font-size:16px;cursor:pointer;transition:all .15s;height:52px;padding:0 20px;font-weight:600;background:var(--primary);color:var(--primary-foreground);min-width:240px;}.ds-btn-cta:hover{background:color-mix(in oklch,var(--primary) 80%,transparent);}.ds-btn-cta:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}.ds-btn-cta:active{transform:translateY(1px);}:host-context([dir=rtl]) .ds-btn-cta svg{transform:rotate(180deg);}"
+    },
+    {
+      "name": "Secondary CTA",
+      "kind": "button",
+      "refersTo": "button-cta-secondary",
+      "description": "The at-most-one secondary on the start side of the action bar (Import, Add pages).",
+      "html": "<button class=\"ds-btn-cta-secondary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"/><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"/></svg><span>Import</span></button>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-btn-cta-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:16.8px;font:inherit;font-size:16px;cursor:pointer;transition:all .15s;height:52px;padding:0 16px;font-weight:600;background:var(--secondary);color:var(--foreground);}.ds-btn-cta-secondary:hover{background:color-mix(in oklch,var(--secondary),var(--foreground) 5%);}.ds-btn-cta-secondary:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}.ds-btn-cta-secondary:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Outline Touch Button",
+      "kind": "button",
+      "refersTo": "button-touch",
+      "description": "44px touch-size button; outline variant for Cancel, Retry and dialog secondaries.",
+      "html": "<button class=\"ds-btn-touch\">Cancel</button>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-btn-touch{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:16.8px;font:inherit;font-size:16px;cursor:pointer;transition:all .15s;height:44px;padding:0 16px;font-weight:500;background:var(--background);color:var(--foreground);border-color:var(--border);}.ds-btn-touch:hover{background:#ece9e1;}.ds-btn-touch:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}.ds-btn-touch:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Sign Band with Line Map",
+      "kind": "nav",
+      "refersTo": "sign-band",
+      "description": "Signature: enamel band with back link, title and the four-stop line map (current ring and halo, travelled yellow line, brighter next stop).",
+      "html": "<header class=\"ds-band\"><div class=\"ds-band-row\"><button class=\"ds-band-back\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg><span>Library</span></button><h1 class=\"ds-band-title\">Week 3 handout</h1><span class=\"ds-band-slot\"></span></div><ol class=\"ds-line\"><span class=\"ds-line-rule\"></span><span class=\"ds-line-travel\"></span><li><button class=\"ds-stop ds-done\" aria-label=\"Scan, done\"><span class=\"ds-disc-row\"><span class=\"ds-disc\"></span></span><span class=\"ds-stop-label\">Scan</span></button></li><li><button class=\"ds-stop ds-current\" aria-current=\"step\"><span class=\"ds-disc-row\"><span class=\"ds-disc\"></span></span><span class=\"ds-stop-label\">Adjust</span></button></li><li><button class=\"ds-stop ds-next\"><span class=\"ds-disc-row\"><span class=\"ds-disc\"></span></span><span class=\"ds-stop-label\">Filter</span></button></li><li><button class=\"ds-stop ds-todo\" aria-disabled=\"true\"><span class=\"ds-disc-row\"><span class=\"ds-disc\"></span></span><span class=\"ds-stop-label\">Export</span></button></li></ol><div class=\"ds-band-head\"><h2>You are here: Adjust</h2><p><span>Drag the corners to the page edges.</span><span class=\"ds-meta\">Page 1 of 3 · 0.4 MB</span></p></div></header>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-band{background:var(--sign);color:var(--sign-foreground);box-shadow:0 2px 12px rgb(0 0 0/.18);max-width:420px;}.ds-band-row{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px;}.ds-band-back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 8px;border:0;border-radius:16.8px;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer;}.ds-band-back:hover{background:rgb(255 255 255/.1);}.ds-band-back:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}.ds-band-title{flex:1;min-width:0;margin:0;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-band-slot{min-width:44px;}.ds-line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 8px;list-style:none;}.ds-line-rule,.ds-line-travel{position:absolute;top:21px;height:6px;border-radius:9999px;inset-inline-start:calc(8px + (100% - 16px)*.125);}.ds-line-rule{inset-inline-end:calc(8px + (100% - 16px)*.125);background:var(--sign-line);}.ds-line-travel{width:calc((100% - 16px)*.25);background:var(--signal);transition:width .3s cubic-bezier(.22,1,.36,1);}.ds-line li{position:relative;display:flex;justify-content:center;}.ds-stop{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:72px;padding:8px 0 4px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer;}.ds-stop:focus-visible{outline:3px solid var(--ring);outline-offset:2px;outline-offset:0;}.ds-disc-row{display:grid;place-items:center;height:32px;}.ds-disc{position:relative;z-index:1;display:block;border-radius:9999px;box-sizing:border-box;transition:transform .2s,background-color .2s,border-color .2s,box-shadow .2s;}.ds-current .ds-disc{width:32px;height:32px;border:6px solid var(--signal);background:var(--sign);box-shadow:0 0 0 6px rgb(255 210 63/.22);}.ds-done .ds-disc{width:20px;height:20px;background:var(--signal);}.ds-done:hover .ds-disc{transform:scale(1.25);}.ds-next .ds-disc,.ds-todo .ds-disc{width:20px;height:20px;border:3px solid var(--sign-line);background:var(--sign);}.ds-next .ds-disc{border-color:var(--sign-muted);}.ds-next:hover .ds-disc{border-color:var(--sign-foreground);}.ds-stop-label{font-size:16px;line-height:1.25;color:var(--sign-muted);}.ds-current .ds-stop-label{font-weight:700;color:var(--signal);}.ds-done .ds-stop-label{font-weight:500;color:var(--sign-foreground);}.ds-next .ds-stop-label{font-weight:600;color:var(--sign-foreground);}.ds-done:hover .ds-stop-label,.ds-next:hover .ds-stop-label{text-decoration:underline;text-underline-offset:4px;}.ds-todo{cursor:default;}.ds-band-head{padding:4px 16px 16px;}.ds-band-head h2{margin:0;font-size:26px;line-height:1.25;font-weight:700;}.ds-band-head p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 0 0;font-size:15px;color:var(--sign-muted);}.ds-meta{font-size:14px;font-variant-numeric:tabular-nums;text-align:end;flex-shrink:0;}:host-context([dir=rtl]) .ds-band-back svg{transform:rotate(180deg);}"
+    },
+    {
+      "name": "Action Bar",
+      "kind": "custom",
+      "refersTo": "action-bar",
+      "description": "Sticky bottom bar: one full-width primary at the end, at most one secondary on the start side.",
+      "html": "<div class=\"ds-bar\"><div class=\"ds-bar-inner\"><button class=\"ds-bar-sec\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 22H4a2 2 0 0 1-2-2V6\"/><path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\"/></svg><span>Import</span></button><button class=\"ds-bar-pri\"><span>Next: Export</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div></div>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-bar{border-top:1px solid var(--border);background:color-mix(in oklch,var(--background) 95%,transparent);backdrop-filter:blur(8px);padding:12px 16px 16px;max-width:420px;}.ds-bar-inner{display:flex;align-items:center;gap:12px;}.ds-bar-sec,.ds-bar-pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:16.8px;font:inherit;font-size:16px;cursor:pointer;transition:all .15s;height:52px;font-weight:600;}.ds-bar-sec{flex-shrink:0;padding:0 16px;background:var(--secondary);color:var(--foreground);}.ds-bar-pri{flex:1;min-width:0;padding:0 20px;background:var(--primary);color:var(--primary-foreground);}.ds-bar-pri:hover{background:color-mix(in oklch,var(--primary) 80%,transparent);}.ds-bar-sec:focus-visible,.ds-bar-pri:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}.ds-bar-sec:active,.ds-bar-pri:active{transform:translateY(1px);}:host-context([dir=rtl]) .ds-bar-pri svg{transform:rotate(180deg);}"
+    },
+    {
+      "name": "Enamel Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Sonner toast on the enamel palette, bottom-centre, 96px above the safe-area bottom.",
+      "html": "<div class=\"ds-toast\" role=\"status\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>Document deleted</span></div>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-toast{display:flex;align-items:center;gap:8px;width:320px;padding:16px;border:1px solid var(--sign-line);border-radius:12px;background:var(--sign);color:var(--sign-foreground);font-size:15px;box-shadow:0 4px 12px rgb(0 0 0/.1);}"
+    },
+    {
+      "name": "Library Row",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Saved document: thumbnail, name, ready dot and status, relative date, 44px overflow menu.",
+      "html": "<div class=\"ds-row\"><a class=\"ds-row-link\" href=\"#\"><span class=\"ds-row-thumb\"></span><span class=\"ds-row-text\"><span class=\"ds-row-name\">Week 3 handout</span><span class=\"ds-row-status\"><span class=\"ds-dot\"></span>3 pages, ready</span><span class=\"ds-row-date\">2 hours ago</span></span></a><button class=\"ds-row-menu\" aria-label=\"More\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"5\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"19\" r=\"1.6\"/></svg></button></div>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-row{display:flex;align-items:center;gap:4px;max-width:420px;border:1px solid var(--border);border-radius:21.6px;background:var(--card);color:var(--foreground);transition:background-color .15s;}.ds-row:has(a:hover){background:color-mix(in oklch,#ece9e1 60%,transparent);}.ds-row-link{display:flex;flex:1;min-width:0;align-items:center;gap:12px;padding:12px 0 12px 12px;padding-inline-start:12px;color:inherit;text-decoration:none;border-radius:21.6px;}.ds-row-link:focus-visible{outline:3px solid var(--ring);outline-offset:2px;outline-offset:-3px;}.ds-row-thumb{width:54px;height:72px;flex-shrink:0;border:1px solid var(--border);border-radius:12px;background:#ece9e1;}.ds-row-text{display:flex;flex-direction:column;gap:2px;min-width:0;}.ds-row-name{font-size:17px;font-weight:600;line-height:1.375;}.ds-row-status{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted-foreground);}.ds-dot{width:10px;height:10px;border-radius:9999px;background:var(--primary);}.ds-row-date{font-size:13px;color:var(--muted-foreground);}.ds-row-menu{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:6px;border:0;border-radius:16.8px;background:transparent;color:var(--muted-foreground);cursor:pointer;}.ds-row-menu:hover{background:#ece9e1;color:var(--foreground);}.ds-row-menu:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}"
+    },
+    {
+      "name": "Segmented Choice",
+      "kind": "chip",
+      "refersTo": "choice-selected",
+      "description": "Export page size / quality: outline toggle group, 44px items, selected item filled teal.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Page size\"><button class=\"ds-seg-item\" aria-pressed=\"true\">A4</button><button class=\"ds-seg-item\" aria-pressed=\"false\">Letter</button><button class=\"ds-seg-item\" aria-pressed=\"false\">Fit</button></div>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-seg{display:flex;width:320px;}.ds-seg-item{flex:1;min-width:0;height:44px;border:1px solid var(--input);border-inline-start-width:0;background:var(--card);color:var(--foreground);font:inherit;font-size:15px;cursor:pointer;}.ds-seg-item:first-child{border-inline-start-width:1px;border-start-start-radius:12px;border-end-start-radius:12px;}.ds-seg-item:last-child{border-start-end-radius:12px;border-end-end-radius:12px;}.ds-seg-item:hover{background:#ece9e1;}.ds-seg-item[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);font-weight:600;}.ds-seg-item[aria-pressed=true]:hover{background:color-mix(in oklch,var(--primary) 90%,transparent);}.ds-seg-item:focus-visible{outline:3px solid var(--ring);outline-offset:2px;position:relative;z-index:1;}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px field, 16px text (no iOS zoom), ring on focus.",
+      "html": "<label class=\"ds-field\"><span>File name</span><input class=\"ds-input\" value=\"Week 3 handout\"></label>",
+      "css": ":host{--background:#f6f4ef;--foreground:#1d2626;--card:#ffffff;--primary:#2f5d62;--primary-foreground:#ffffff;--secondary:#e7e4dc;--muted-foreground:#56615f;--border:#dcd8cd;--input:#cfcabd;--ring:#2f5d62;--sign:#1f3b3f;--sign-foreground:#ffffff;--sign-muted:#c3d3d4;--sign-line:#5d7c80;--signal:#ffd23f;--signal-foreground:#1f3b3f;font-family:'Assistant Variable',system-ui,sans-serif;}.ds-field{display:grid;gap:6px;width:320px;font-size:15px;font-weight:500;color:var(--foreground);}.ds-input{height:44px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--input);border-radius:12px;background:transparent;color:var(--foreground);font:inherit;font-size:16px;font-weight:400;outline:none;transition:border-color .15s,box-shadow .15s;}.ds-input:hover{border-color:#b9b3a4;}.ds-input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 50%,transparent);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Campus Signs",
+    "overview": "The scan flow is a building the student walks through, and Quire is its signage. Every step screen opens under a dark teal enamel band that carries a fixed line of four stops (Scan, Adjust, Filter, Export) with a large signal-yellow \"you are here\", a plain sentence naming the current stop, and one line saying what to do there. Below the band is an off-white work area; at the bottom, a sticky bar holds the single next action. The student never has to wonder where they are or what to tap.\n\nThe world is wayfinding enamel, not app chrome: flat painted plates, filled discs on a thick rounded line, a humanist signage sans set large and plain. Colour does the pointing: yellow means \"here\" and \"already walked\", Quire teal means \"do this\", everything else steps back. It refuses the category default of a thin anonymous progress bar and a stack of unlabeled icon buttons, and it carries no branding, ads or third-party marks.\n\nThe same sign language reaches past the band: the first-run Library card draws the line vertically, page numbers in the Filter grid are small enamel discs, the Adjust backdrop and corner loupe are deepened enamel with yellow outlines, and toasts are little enamel plates.",
+    "keyCharacteristics": [
+      "One enamel band per screen, sticky at the top, with the line map pinned inside it.",
+      "Signal yellow is reserved for the current stop, the travelled line, the crop outline and selection.",
+      "One full-width primary action in the bottom bar; at most one secondary, on the start side.",
+      "Large, plain type (16px body floor for interactive text, 26px \"You are here\").",
+      "Phone-first touch sizes (44px minimum, 52px call to action, 72px stops).",
+      "Mirrors fully in Hebrew: the line runs right to left and direction icons flip."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Means Here Rule",
+        "body": "Signal yellow marks position and progress only: the current stop, the travelled line, done stops, the crop outline. If a yellow element is not saying \"you are here\" or \"you have been here\", it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Plates Rule",
+        "body": "Orientation lives on enamel (the band and its descendants); work lives on paper. Do not put work controls on the band beyond back, title and a single trailing menu.",
+        "section": "colors"
+      },
+      {
+        "name": "The Device Decides Rule",
+        "body": "Dark mode follows `prefers-color-scheme`; there is no in-app theme switch. Signal yellow and its foreground are identical in both modes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign Size Rule",
+        "body": "Interactive text is never under 15px and tap labels sit at 16px; the step header always states the stop in words at 26px. The stock 14px shadcn button text (`text-sm`) is not used for Quire's own sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Any number that changes in place (page counts, sizes, \"Page 2 of 5\") uses the `.tabular` class.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Primary Rule",
+        "body": "The action bar holds exactly one primary button, full width (`flex-1`), at the end; at most one secondary (secondary or outline, `shrink-0`) sits on the start side. Labels say where you go (\"Next: Filter\"), and the primary carries a trailing arrow that flips in RTL. When the flow is complete, the bar's Download drops to outline so the done screen's own primary is the only one.",
+        "section": "layout"
+      },
+      {
+        "name": "The Logical Sides Rule",
+        "body": "Layout uses logical properties only (`ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`, `text-start`/`text-end`, `insetInlineStart`/`insetInlineEnd`), so `dir=\"rtl\"` on `<html>` mirrors everything, including the line map's travelled width. The corner editor alone is forced `dir=\"ltr\"` because it works in photo coordinates.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "**Do** start every step screen with `StepShell`: the enamel band, the line map, \"You are here: <step>\" and a one-line instruction.",
+      "**Do** keep exactly one primary in the action bar, full width at the end, with at most one secondary (secondary or outline) on the start side.",
+      "**Do** use the touch (44px), cta (52px) and icon-touch (44px) button sizes for anything a thumb taps.",
+      "**Do** reserve signal yellow (#ffd23f) for \"you are here\", the travelled line, done stops and the crop outline.",
+      "**Do** use logical properties (`ms-`, `pe-`, `start-`, `end-`, `text-start`, `insetInlineStart`) and add `rtl:rotate-180` to every directional lucide icon (arrows, chevrons).",
+      "**Do** wrap sizes and other Latin-number fragments shown inside Hebrew text in first-strong isolates (U+2068 … U+2069), as `formatSize` does.",
+      "**Do** pass `className`, not `class`, to shadcn components and lucide icons; those components read and merge only `className` through `cn()`, so a `class` prop under Preact bypasses the merge and drops or clobbers their own classes. Native elements and Quire's own components (`SignBand`, `ActionBar`, `NextButton`, `FilterPicker`) take `class`.",
+      "**Do** put toasts on the enamel palette, bottom-centre, 96px above the safe-area bottom.",
+      "**Do** use the `.tabular` class for counts and sizes that update in place."
+    ],
+    "donts": [
+      "**Don't** use a thin anonymous progress bar or unlabeled icon-only buttons for navigation; stops are labelled discs.",
+      "**Don't** put a second filled primary button in the action bar, or move the primary to the start side.",
+      "**Don't** use yellow as a button fill or for body text on paper.",
+      "**Don't** use physical sides (`ml-`, `pr-`, `left-`, `text-left`) for layout outside the corner editor.",
+      "**Don't** set interactive text below 15px or use shadcn's default `h-8` and `text-sm` buttons on Quire screens.",
+      "**Don't** load fonts from a CDN; Assistant is self-hosted so the PWA works offline.",
+      "**Don't** add logos, third-party marks, ads or upsell banners anywhere in the UI.",
+      "**Don't** add motion beyond the travelled line, disc transitions and small fades, and never without the reduced-motion collapse."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d079c923887ac30c165f912f8f2b20391bd93a9ff45bd15e4ce4d042a5dc9fd8"
+  }
+}

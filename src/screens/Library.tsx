@@ -270,7 +270,7 @@ function DocRow(props: { item: Item; busy: boolean; onDownload: () => void; onRe
           {url ? <img src={url} alt="" class="size-full object-cover" /> : <FileText className="size-6" aria-hidden="true" />}
         </span>
         <span class="flex min-w-0 flex-col gap-0.5">
-          <span dir="auto" class="truncate text-[17px] leading-snug font-semibold rtl:text-right">
+          <span dir="auto" class="truncate text-[17px] leading-snug font-semibold text-start">
             {doc.name}
           </span>
           <span class="flex items-center gap-1.5 text-[14px] text-muted-foreground">
