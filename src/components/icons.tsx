@@ -133,3 +133,10 @@ export const IconPencil = (p: P) => (
     <path d="M13.5 6.5l4 4" />
   </Svg>
 )
+export const IconMore = (p: P) => (
+  <Svg {...p}>
+    <circle cx="5" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="19" cy="12" r="1.2" fill="currentColor" />
+  </Svg>
+)
