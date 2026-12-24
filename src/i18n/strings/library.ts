@@ -3,7 +3,7 @@ import { dict } from './types'
 
 export const library = dict({
   en: {
-    tagline: 'Your scans stay on this phone. Nothing is uploaded.',
+    tagline: 'Your scans stay on this device. Nothing is uploaded.',
     startScan: 'Start a scan',
     import: 'Import',
     importPhotos: 'Import photos',
@@ -19,8 +19,8 @@ export const library = dict({
     nameLabel: 'Name',
     save: 'Save',
     deleteTitle: 'Delete “{name}”?',
-    deleteBody_one: "{count} page will be removed from this phone. This can't be undone.",
-    deleteBody_other: "{count} pages will be removed from this phone. This can't be undone.",
+    deleteBody_one: "{count} page will be removed from this device. This can't be undone.",
+    deleteBody_other: "{count} pages will be removed from this device. This can't be undone.",
     deleteBodyEmpty: 'This empty document will be removed.',
     deleted: 'Deleted',
     loadFailed: "Couldn't load your scans. Reload to try again.",
@@ -38,7 +38,7 @@ export const library = dict({
     demoLabel: 'Demo: scanning a page, adjusting its corners, choosing a filter and downloading the PDF',
   },
   he: {
-    tagline: 'הסריקות נשארות בטלפון. שום דבר לא עולה לרשת.',
+    tagline: 'הסריקות נשארות במכשיר. שום דבר לא עולה לרשת.',
     startScan: 'התחלת סריקה',
     import: 'ייבוא',
     importPhotos: 'ייבוא תמונות',
@@ -54,8 +54,8 @@ export const library = dict({
     nameLabel: 'שם',
     save: 'שמירה',
     deleteTitle: 'למחוק את "{name}"?',
-    deleteBody_one: 'עמוד אחד יימחק מהטלפון. אי אפשר לבטל את זה.',
-    deleteBody_other: '{count} עמודים יימחקו מהטלפון. אי אפשר לבטל את זה.',
+    deleteBody_one: 'עמוד אחד יימחק מהמכשיר. אי אפשר לבטל את זה.',
+    deleteBody_other: '{count} עמודים יימחקו מהמכשיר. אי אפשר לבטל את זה.',
     deleteBodyEmpty: 'המסמך הריק הזה יימחק.',
     deleted: 'נמחק',
     loadFailed: 'לא הצלחנו לטעון את הסריקות. טענו מחדש כדי לנסות שוב.',
