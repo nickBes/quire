@@ -192,7 +192,10 @@ export function StepShell(props: {
     <div class="flex min-h-dvh flex-col">
       <SignBand title={props.docName} onBack={() => navigate(paths.library())} trailing={props.trailing}>
         <StepLine current={props.step} docId={props.docId} reachable={props.reachable} complete={props.complete} />
-        <div class="mx-auto max-w-3xl px-4 pt-2 pb-4">
+      </SignBand>
+      {/* Scrolls away with the content; the pinned line map above keeps the current stop visible. */}
+      <div class="bg-sign text-sign-foreground shadow-[0_2px_12px_rgb(0_0_0/0.18)]">
+        <div class="mx-auto max-w-3xl px-4 pt-1 pb-4">
           <p class="sr-only">{t('stepOf', { n, total: STEPS.length })}</p>
           <h2 class="text-[22px] leading-tight font-semibold text-balance">{t('youAreHere', { step: name(props.step) })}</h2>
           <div class="mt-1 flex items-baseline justify-between gap-3 text-[15px] text-sign-muted">
@@ -200,7 +203,7 @@ export function StepShell(props: {
             {props.meta && <p class="tabular shrink-0 text-end text-[14px]">{props.meta}</p>}
           </div>
         </div>
-      </SignBand>
+      </div>
       <main class={cn('mx-auto flex w-full max-w-3xl min-h-0 flex-1 flex-col', props.mainClass)}>{props.children}</main>
       <ActionBar>{props.actions}</ActionBar>
     </div>
