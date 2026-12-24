@@ -52,7 +52,7 @@ const TAP_SCRIPT = `
     setTimeout(() => d.remove(), 600);
   }, true);
   document.addEventListener('DOMContentLoaded', () => {
-    const s = document.createElement('style'); s.textContent = '.demo-video{display:none!important}';
+    const s = document.createElement('style'); s.textContent = 'video{visibility:hidden!important}';
     document.head.appendChild(s);
   });`
 
@@ -79,34 +79,40 @@ try {
   await page.goto(`http://localhost:${PORT}/`)
   await page.waitForTimeout(1500)
 
-  // Scan: tap the button, then hand the photo to the camera input.
+  // Library: Start a scan opens step 1.
+  await tap(page, page.getByRole('button', { name: /Start a scan/ }), 1500)
+
+  // Scan: Take photo, then hand the photo to the camera input (one shot goes straight to Adjust).
   const chooser = page.waitForEvent('filechooser').catch(() => null)
-  await tap(page, page.getByRole('button', { name: /^Scan$/ }), 300)
+  await tap(page, page.getByRole('button', { name: /Take photo/ }), 300)
   const fc = await Promise.race([chooser, new Promise(r => setTimeout(() => r(null), 1500))])
   if (fc) await fc.setFiles(photo); else await page.getByTestId('camera-input').setInputFiles(photo)
 
-  // Crop: corners are auto-detected; nudge one to show the handles work.
-  await page.locator('.ce-handle').first().waitFor({ timeout: 20000 })
-  await page.waitForTimeout(1400)
-  const h = await page.locator('.ce-handle').nth(2).boundingBox()
-  await page.mouse.move(h.x + 22, h.y + 22); await page.mouse.down()
-  for (let i = 1; i <= 12; i++) { await page.mouse.move(h.x + 22 + i, h.y + 22 + i * 1.5); await page.waitForTimeout(40) }
-  for (let i = 12; i >= 0; i--) { await page.mouse.move(h.x + 22 + i, h.y + 22 + i * 1.5); await page.waitForTimeout(40) }
-  await page.mouse.up(); await page.waitForTimeout(600)
-  await tap(page, page.getByRole('button', { name: /Done/ }), 2200)
+  // Adjust: corners are auto-detected; nudge one to show the handles work.
+  const handles = page.getByRole('button', { name: /corner$/ })
+  await handles.first().waitFor({ timeout: 20000 })
+  await page.waitForTimeout(1600)
+  const h = await handles.nth(2).boundingBox()
+  const cx = h.x + h.width / 2, cy = h.y + h.height / 2
+  await page.mouse.move(cx, cy); await page.mouse.down()
+  for (let i = 1; i <= 12; i++) { await page.mouse.move(cx + i, cy + i * 1.5); await page.waitForTimeout(40) }
+  for (let i = 12; i >= 0; i--) { await page.mouse.move(cx + i, cy + i * 1.5); await page.waitForTimeout(40) }
+  await page.mouse.up(); await page.waitForTimeout(700)
+  await tap(page, page.getByRole('button', { name: /Next: Filter/ }), 2200)
 
-  // Document: open the page and switch filters.
-  await tap(page, page.getByRole('button', { name: /Page 1 of 1/ }), 1800)
-  await tap(page, page.getByRole('radio', { name: /B&W/ }), 2200)
-  await tap(page, page.getByRole('radio', { name: /Enhance/ }), 2000)
-  await tap(page, page.getByRole('button', { name: 'Close' }), 1000)
+  // Filter: open the page and switch looks.
+  await tap(page, page.getByRole('button', { name: /Open page options/ }).first(), 1800)
+  const dlg = page.getByRole('dialog')
+  await tap(page, dlg.getByRole('radio', { name: /B&W/ }).or(dlg.getByRole('button', { name: /B&W/ })).first(), 2200)
+  await tap(page, dlg.getByRole('radio', { name: /Enhance/ }).or(dlg.getByRole('button', { name: /Enhance/ })).first(), 2000)
+  await tap(page, dlg.getByRole('button', { name: 'Close' }), 1000)
 
-  // Export: download the PDF.
-  await tap(page, page.getByRole('button', { name: /Export/ }), 1600)
+  // Export: download the PDF; the line completes.
+  await tap(page, page.getByRole('button', { name: /Next: Export/ }), 1800)
   const dl = page.waitForEvent('download')
   await tap(page, page.getByRole('button', { name: /Download PDF/ }), 300)
   const file = await dl
-  await page.waitForTimeout(2200)
+  await page.waitForTimeout(2600)
   console.log('PDF downloaded:', file.suggestedFilename())
 
   await page.close(); await ctx.close(); await browser.close()
@@ -121,7 +127,7 @@ try {
      '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', join(root, 'public/demo/demo.mp4'))
   ff('-ss', '3', '-i', src, '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '5', join(root, 'public/demo/demo-poster.jpg'))
   // README clip: GIF (GitHub renders it inline from the repo).
-  ff('-ss', '1', '-i', src, '-vf', 'fps=10,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
+  ff('-ss', '1', '-i', src, '-vf', 'fps=8,scale=280:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=5',
      join(root, 'docs/demo.gif'))
   renameSync(src, join(work, 'raw.webm'))
   console.log('raw:', join(work, 'raw.webm'))
