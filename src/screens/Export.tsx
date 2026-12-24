@@ -221,6 +221,7 @@ export function ExportScreen({ docId }: { docId: string }) {
 
   return (
     <StepShell
+      complete={!!done}
       step="export"
       docId={docId}
       docName={doc?.name ?? ''}
