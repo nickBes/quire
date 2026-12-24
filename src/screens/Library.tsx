@@ -29,8 +29,8 @@ import type { ScanDoc } from '@/types'
 
 let persistenceAsked = false
 
-/** "Start a scan" creates an empty document; one left empty this long was abandoned and is cleaned up. */
-const ABANDONED_MS = 60 * 60 * 1000
+/* "Start a scan" creates an empty document. Back on the Library, any document still without pages was
+   abandoned (there's nothing in it to lose), so it's removed instead of showing as a "Not scanned yet" row. */
 
 type Item = { doc: ScanDoc; thumb?: Blob }
 
@@ -46,9 +46,8 @@ export function LibraryScreen() {
 
   const load = async () => {
     try {
-      const now = Date.now()
       const all = await listDocs()
-      const abandoned = all.filter((d) => d.pageIds.length === 0 && now - d.updatedAt > ABANDONED_MS)
+      const abandoned = all.filter((d) => d.pageIds.length === 0)
       await Promise.all(abandoned.map((d) => deleteDoc(d.id).catch(() => undefined)))
       const docs = all.filter((d) => !abandoned.includes(d))
       const withThumbs = await Promise.all(

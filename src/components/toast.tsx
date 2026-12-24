@@ -11,5 +11,13 @@ export function toast(text: string, kind: 'info' | 'error' | 'success' = 'info')
 
 export function Toasts() {
   const lang = useLang()
-  return <Toaster position="top-center" dir={lang === 'he' ? 'rtl' : 'ltr'} offset={{ top: 'calc(env(safe-area-inset-top) + 12px)' }} />
+  return (
+    // Bottom, just above the ActionBar: toasts never cover the sign band.
+    <Toaster
+      position="bottom-center"
+      dir={lang === 'he' ? 'rtl' : 'ltr'}
+      offset={{ bottom: 'calc(env(safe-area-inset-bottom) + 96px)' }}
+      mobileOffset={{ bottom: 'calc(env(safe-area-inset-bottom) + 96px)' }}
+    />
+  )
 }

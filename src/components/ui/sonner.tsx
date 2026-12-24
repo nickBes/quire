@@ -25,15 +25,17 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-bg": "var(--sign)",
+          "--normal-text": "var(--sign-foreground)",
+          "--normal-border": "var(--sign-line)",
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          // Quire: toasts in the world's face and enamel palette, not a stock white card.
+          toast: "cn-toast !font-sans !text-[15px] !bg-sign !text-sign-foreground !border-sign-line",
+          description: "!text-sign-muted",
         },
       }}
       {...props}

@@ -78,15 +78,17 @@ export function StepLine(props: { current: Step; docId: string; reachable: (s: S
   return (
     <nav aria-label={t('stepsLabel')} class="mx-auto max-w-3xl px-2">
       <ol class="relative grid grid-cols-4">
-        <span aria-hidden="true" class="absolute top-[21px] h-1 rounded-full bg-sign-line" style={{ insetInlineStart: '12.5%', insetInlineEnd: '12.5%' }} />
+        <span aria-hidden="true" class="absolute top-[21px] h-1.5 rounded-full bg-sign-line" style={{ insetInlineStart: '12.5%', insetInlineEnd: '12.5%' }} />
         <span
           aria-hidden="true"
-          class="absolute top-[21px] h-1 rounded-full bg-signal transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          class="absolute top-[21px] h-1.5 rounded-full bg-signal transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ insetInlineStart: '12.5%', width: `${travelled}%` }}
         />
         {STEPS.map((s, i) => {
           const state = i < idx || (props.complete && i === idx) ? 'done' : i === idx ? 'current' : 'todo'
           const can = state !== 'current' && props.reachable(s)
+          // The stop the bar's "Next" button leads to reads brighter, so band and button point at the same place.
+          const isNext = !props.complete && i === idx + 1
           const label =
             state === 'current' ? t('stepCurrent', { step: name(s) }) : state === 'done' ? t('stepDone', { step: name(s) }) : can ? t('goToStep', { step: name(s) }) : t('stepLocked', { step: name(s) })
           return (
@@ -98,24 +100,33 @@ export function StepLine(props: { current: Step; docId: string; reachable: (s: S
                 aria-disabled={!can && state !== 'current' ? true : undefined}
                 onClick={() => can && navigate(paths.step(s, props.docId))}
                 class={cn(
-                  'group flex min-h-[64px] w-full flex-col items-center gap-1.5 rounded-lg pt-[11px] pb-1 outline-offset-0',
+                  'group flex min-h-[72px] w-full flex-col items-center gap-1 rounded-lg pt-2 pb-1 outline-offset-0',
                   can ? 'cursor-pointer' : 'cursor-default',
                 )}
               >
+                {/* Fixed 32px row so every disc centres on the line (line top 21px + 3px = 24px = pt-2 + 16px). */}
+                <span aria-hidden="true" class="grid h-8 place-items-center">
+                  <span
+                    class={cn(
+                      'relative z-10 block rounded-full transition-[transform,background-color,border-color,box-shadow] duration-200',
+                      state === 'current' && 'size-8 border-[6px] border-signal bg-sign shadow-[0_0_0_6px_rgb(255_210_63/0.22)]',
+                      state === 'done' && 'size-5 bg-signal group-hover:scale-125',
+                      state === 'todo' && 'size-5 border-[3px] bg-sign',
+                      state === 'todo' && (isNext ? 'border-sign-muted' : 'border-sign-line'),
+                      state === 'todo' && can && 'group-hover:border-sign-foreground',
+                    )}
+                  />
+                </span>
                 <span
-                  aria-hidden="true"
                   class={cn(
-                    'relative z-10 grid place-items-center rounded-full transition-[transform,background-color,border-color,box-shadow] duration-200',
-                    state === 'current' && 'size-6 -my-1 border-[5px] border-signal bg-sign shadow-[0_0_0_6px_rgb(255_210_63/0.22)]',
-                    state === 'done' && 'size-4 bg-signal group-hover:scale-125',
-                    state === 'todo' && 'size-4 border-[3px] border-sign-line bg-sign',
-                    state === 'todo' && can && 'group-hover:border-sign-muted',
-                  )}
-                />
-                <span
-                  class={cn(
-                    'text-[13px] leading-tight',
-                    state === 'current' ? 'font-bold text-signal' : state === 'done' ? 'font-medium text-sign-foreground' : 'text-sign-muted',
+                    'text-base leading-tight',
+                    state === 'current'
+                      ? 'font-bold text-signal'
+                      : state === 'done'
+                        ? 'font-medium text-sign-foreground'
+                        : isNext
+                          ? 'font-semibold text-sign-foreground'
+                          : 'text-sign-muted',
                     can && 'group-hover:underline underline-offset-4',
                   )}
                 >
@@ -197,7 +208,7 @@ export function StepShell(props: {
       <div class="bg-sign text-sign-foreground shadow-[0_2px_12px_rgb(0_0_0/0.18)]">
         <div class="mx-auto max-w-3xl px-4 pt-1 pb-4">
           <p class="sr-only">{t('stepOf', { n, total: STEPS.length })}</p>
-          <h2 class="text-[22px] leading-tight font-semibold text-balance">{t('youAreHere', { step: name(props.step) })}</h2>
+          <h2 class="text-[26px] leading-tight font-bold text-balance">{t('youAreHere', { step: name(props.step) })}</h2>
           <div class="mt-1 flex items-baseline justify-between gap-3 text-[15px] text-sign-muted">
             <p class="min-w-0">{props.instruction}</p>
             {props.meta && <p class="tabular shrink-0 text-end text-[14px]">{props.meta}</p>}

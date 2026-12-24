@@ -1,4 +1,4 @@
-// OWNER: filter screen agent. Step 3, Filter: per-page look, order, rotate, delete, rename.
+// OWNER: filter screen agent. Step 3, Filter: per-page look, order, rotate, delete.
 import { dict } from './types'
 
 export const filter = dict({
@@ -11,11 +11,6 @@ export const filter = dict({
     filterGrayscale: 'Grayscale',
     filterBw: 'B&W',
     filterLabel: 'Look',
-    // rename
-    docName: 'Document name',
-    rename: 'Rename document',
-    renameSave: 'Save name',
-    renameFailed: "Couldn't rename the document. Try again.",
     // apply to all
     applyAll: 'Apply to all pages',
     applyAllMixed: 'Pages have different looks',
@@ -49,10 +44,6 @@ export const filter = dict({
     filterGrayscale: 'גווני אפור',
     filterBw: 'שחור-לבן',
     filterLabel: 'מראה',
-    docName: 'שם המסמך',
-    rename: 'שינוי שם המסמך',
-    renameSave: 'שמירת השם',
-    renameFailed: 'לא הצלחנו לשנות את השם. נסו שוב.',
     applyAll: 'החלה על כל העמודים',
     applyAllMixed: 'לעמודים יש מראות שונים',
     applying: 'מחיל {filter}: עמוד {n} מתוך {total}',

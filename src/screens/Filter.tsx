@@ -1,10 +1,9 @@
 // OWNER: filter screen agent. Step 3, Filter: make the pages look right and put them in the right order.
-// Work area: document name (rename inline), "Apply to all pages", the page grid (drag to reorder).
+// Work area: "Apply to all pages", the page grid (drag to reorder).
 // Tapping a page opens PageSheet (look, rotate, adjust corners, move, download, delete).
-import { useEffect, useRef, useState } from 'preact/hooks'
-import { Check, Pencil, Plus } from 'lucide-react'
+import { useEffect, useState } from 'preact/hooks'
+import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { confirm } from '@/components/confirm'
@@ -137,18 +136,6 @@ export function FilterScreen({ docId }: { docId: string }) {
     }
   }
 
-  const rename = async (n: string) => {
-    if (!doc) return
-    const next = { ...doc, name: n }
-    patch(() => ({ doc: next }))
-    try {
-      await saveDoc(next)
-    } catch (e) {
-      console.warn(e)
-      toast(t('renameFailed'), 'error')
-    }
-  }
-
   const openIndex = pages?.findIndex((p) => p.id === openId) ?? -1
   const openPage = openIndex >= 0 && pages ? pages[openIndex] : null
   const common = pages && pages.length && pages.every((p) => p.filter === pages[0].filter) ? pages[0].filter : null
@@ -179,7 +166,6 @@ export function FilterScreen({ docId }: { docId: string }) {
           </>
         ) : (
           <>
-            <DocName name={doc.name} onRename={rename} />
             <ApplyAll pages={pages} value={common} applying={applying} onApply={applyAll} />
             <PageGrid pages={pages} onOpen={(i) => setOpenId(pages[i].id)} onReorder={reorder} disabled={!!applying} />
           </>
@@ -202,78 +188,6 @@ export function FilterScreen({ docId }: { docId: string }) {
   )
 }
 
-/** The document name, edited in place: tap the name or the pencil, Enter saves, Escape cancels. */
-function DocName({ name, onRename }: { name: string; onRename: (n: string) => void }) {
-  const t = useT('filter')
-  const [editing, setEditing] = useState(false)
-  const [value, setValue] = useState(name)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const editRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (editing) requestAnimationFrame(() => inputRef.current?.select())
-  }, [editing])
-
-  const finish = (save: boolean) => {
-    if (!editing) return
-    setEditing(false)
-    const n = value.trim()
-    if (save && n && n !== name) onRename(n)
-    else setValue(name)
-    requestAnimationFrame(() => editRef.current?.focus())
-  }
-
-  if (editing)
-    return (
-      <form
-        class="flex items-center gap-2"
-        onSubmit={(e) => {
-          e.preventDefault()
-          finish(true)
-        }}
-      >
-        <Input
-          ref={inputRef}
-          value={value}
-          maxLength={120}
-          enterKeyHint="done"
-          aria-label={t('docName')}
-          className="h-12 flex-1 bg-card text-lg font-semibold dark:bg-card"
-          onChange={(e: Event) => setValue((e.currentTarget as HTMLInputElement).value)}
-          onBlur={() => finish(true)}
-          onKeyDown={(e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-              e.preventDefault()
-              setValue(name)
-              setEditing(false)
-              requestAnimationFrame(() => editRef.current?.focus())
-            }
-          }}
-        />
-        <Button type="submit" size="icon-touch" className="size-12" aria-label={t('renameSave')} onPointerDown={(e: PointerEvent) => e.preventDefault()}>
-          <Check aria-hidden="true" />
-        </Button>
-      </form>
-    )
-
-  return (
-    <button
-      ref={editRef}
-      type="button"
-      onClick={() => {
-        setValue(name)
-        setEditing(true)
-      }}
-      aria-label={`${t('rename')}: ${name}`}
-      class="group -mx-2 flex min-h-12 items-center gap-2 rounded-lg px-2 text-start hover:bg-muted"
-    >
-      <span class="min-w-0 truncate text-[22px] leading-tight font-semibold">{name}</span>
-      <span class="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground group-hover:text-foreground">
-        <Pencil className="size-5" aria-hidden="true" />
-      </span>
-    </button>
-  )
-}
 
 /** "Apply to all pages": the four looks with previews from the first page; re-renders every page with progress. */
 function ApplyAll(props: {
